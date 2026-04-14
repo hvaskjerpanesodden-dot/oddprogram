@@ -1,0 +1,514 @@
+/* ─────────────────────────────────────────────
+   Brand variables – endre disse for å retheme
+   ───────────────────────────────────────────── */
+:root {
+  --primary: #2a5e8c;
+  --primary-dark: #1e4a6e;
+  --primary-light: #d6e8f5;
+  --text: #1a1a1a;
+  --text-muted: #555;
+  --bg: #f4f4f0;
+  --surface: #ffffff;
+  --border: #ddd;
+  --radius: 8px;
+  --font: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+/* ─────────────────────────────────────────────
+   Reset
+   ───────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 16px; }
+body { font-family: var(--font); background: var(--bg); color: var(--text); }
+
+/* ─────────────────────────────────────────────
+   Login page
+   ───────────────────────────────────────────── */
+.login-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.login-card {
+  background: var(--surface);
+  border-radius: var(--radius);
+  box-shadow: 0 4px 24px rgba(0,0,0,0.10);
+  padding: 3rem 2.5rem;
+  max-width: 400px;
+  width: 100%;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.login-logo {
+  width: 64px;
+  height: 64px;
+  background: var(--primary);
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto;
+  color: white;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.login-card h1 { font-size: 1.5rem; color: var(--primary); }
+.login-card p { color: var(--text-muted); line-height: 1.6; }
+
+/* ─────────────────────────────────────────────
+   Buttons
+   ───────────────────────────────────────────── */
+.btn-primary {
+  background: var(--primary);
+  color: white;
+  border: none;
+  border-radius: var(--radius);
+  padding: 0.75rem 1.5rem;
+  font-size: 1rem;
+  font-family: var(--font);
+  cursor: pointer;
+  width: 100%;
+  font-weight: 500;
+  transition: background 0.15s;
+}
+.btn-primary:hover { background: var(--primary-dark); }
+
+.btn-secondary {
+  background: transparent;
+  color: var(--primary);
+  border: 1px solid var(--primary);
+  border-radius: var(--radius);
+  padding: 0.5rem 1rem;
+  font-size: 0.875rem;
+  font-family: var(--font);
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.btn-secondary:hover { background: var(--primary-light); }
+
+/* ─────────────────────────────────────────────
+   Generator UI
+   ───────────────────────────────────────────── */
+.generator {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.controls {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 1.25rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+
+.controls-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.controls-header h1 {
+  font-size: 1.25rem;
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.controls-body {
+  display: flex;
+  gap: 1.5rem;
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+
+/* Period selector */
+.period-section { display: flex; flex-direction: column; gap: 0.5rem; }
+.period-section label { font-size: 0.75rem; font-weight: 600; text-transform: uppercase; color: var(--text-muted); letter-spacing: 0.05em; }
+
+.toggle-group {
+  display: flex;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.toggle-group button {
+  background: none;
+  border: none;
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+  font-family: var(--font);
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  transition: background 0.15s, color 0.15s;
+}
+.toggle-group button.active {
+  background: var(--primary);
+  color: white;
+}
+
+.date-nav {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.date-nav button {
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  width: 32px;
+  height: 32px;
+  cursor: pointer;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s;
+}
+.date-nav button:hover { background: var(--primary-light); }
+.date-nav .period-label {
+  font-weight: 600;
+  min-width: 160px;
+  text-align: center;
+  font-size: 0.95rem;
+}
+
+/* Layout selector */
+.layout-section { display: flex; flex-direction: column; gap: 0.5rem; }
+.layout-section label { font-size: 0.75rem; font-weight: 600; text-transform: uppercase; color: var(--text-muted); letter-spacing: 0.05em; }
+
+.layout-grid {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.layout-card {
+  background: var(--surface);
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.5rem 0.75rem;
+  cursor: pointer;
+  font-family: var(--font);
+  font-size: 0.8rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  min-width: 70px;
+  transition: border-color 0.15s, background 0.15s;
+  color: var(--text);
+}
+.layout-card:hover { border-color: var(--primary); background: var(--primary-light); }
+.layout-card.selected { border-color: var(--primary); background: var(--primary-light); color: var(--primary); font-weight: 600; }
+
+.layout-icon {
+  width: 32px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Generate button */
+.btn-generate {
+  background: var(--primary);
+  color: white;
+  border: none;
+  border-radius: var(--radius);
+  padding: 0.75rem 2rem;
+  font-size: 1rem;
+  font-family: var(--font);
+  font-weight: 600;
+  cursor: pointer;
+  align-self: flex-start;
+  transition: background 0.15s, opacity 0.15s;
+}
+.btn-generate:hover:not(:disabled) { background: var(--primary-dark); }
+.btn-generate:disabled { opacity: 0.6; cursor: default; }
+
+/* Print bar */
+.print-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--primary-light);
+  border: 1px solid var(--primary);
+  border-radius: var(--radius);
+  padding: 0.6rem 1rem;
+  font-size: 0.875rem;
+}
+
+.btn-print {
+  background: var(--primary);
+  color: white;
+  border: none;
+  border-radius: var(--radius);
+  padding: 0.5rem 1.25rem;
+  font-size: 0.875rem;
+  font-family: var(--font);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.btn-print:hover { background: var(--primary-dark); }
+
+/* Edit mode indicator */
+.edit-hint {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+/* ─────────────────────────────────────────────
+   Layout preview wrapper
+   ───────────────────────────────────────────── */
+.layout-preview {
+  padding: 2rem;
+  display: flex;
+  justify-content: center;
+  background: #e8e8e4;
+  flex: 1;
+}
+
+/* ─────────────────────────────────────────────
+   Editable text elements
+   ───────────────────────────────────────────── */
+[contenteditable] {
+  outline: none;
+  border-radius: 3px;
+  transition: background 0.1s;
+}
+[contenteditable]:hover {
+  background: rgba(42, 94, 140, 0.08);
+}
+[contenteditable]:focus {
+  background: rgba(42, 94, 140, 0.12);
+  box-shadow: 0 0 0 2px rgba(42, 94, 140, 0.3);
+}
+
+/* ─────────────────────────────────────────────
+   LEAFLET LAYOUT
+   ───────────────────────────────────────────── */
+.leaflet {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  font-family: var(--font);
+}
+
+.leaflet-side {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  background: white;
+  box-shadow: 0 2px 16px rgba(0,0,0,0.12);
+  width: 900px;
+}
+
+.leaflet-panel {
+  border-right: 1px dashed #ccc;
+  padding: 1.25rem;
+  min-height: 638px;
+  display: flex;
+  flex-direction: column;
+}
+.leaflet-panel:last-child { border-right: none; }
+
+.panel-front {
+  background: var(--primary);
+  color: white;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  gap: 1rem;
+}
+.panel-front [contenteditable]:hover { background: rgba(255,255,255,0.15); }
+.panel-front [contenteditable]:focus { background: rgba(255,255,255,0.2); box-shadow: none; }
+
+.front-title { font-size: 2.5rem; font-weight: 700; line-height: 1.1; color: white; }
+.front-period { font-size: 1.1rem; opacity: 0.9; color: white; }
+.front-logo { width: 80px; height: 80px; border: 2px dashed rgba(255,255,255,0.5); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 0.75rem; opacity: 0.7; }
+
+.panel-back, .panel-flap {
+  background: #f8f8f6;
+  color: var(--text-muted);
+}
+.panel-back h3, .panel-flap h3 { color: var(--primary); font-size: 1rem; margin-bottom: 0.75rem; }
+.panel-back p, .panel-flap p { font-size: 0.875rem; line-height: 1.8; white-space: pre-line; }
+
+/* Event list inside leaflet panels */
+.panel-header {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--primary);
+  border-bottom: 2px solid var(--primary);
+  padding-bottom: 0.4rem;
+  margin-bottom: 0.75rem;
+}
+
+.event-list { list-style: none; display: flex; flex-direction: column; gap: 0.875rem; }
+
+.event-item { border-left: 3px solid var(--primary); padding-left: 0.6rem; }
+
+.event-date { font-size: 0.72rem; color: var(--primary); font-weight: 600; text-transform: capitalize; }
+.event-time { font-size: 0.72rem; color: var(--text-muted); }
+.event-title { font-size: 0.875rem; font-weight: 600; margin: 0.1rem 0; line-height: 1.3; }
+.event-location { font-size: 0.75rem; color: var(--text-muted); }
+.event-desc { font-size: 0.78rem; color: var(--text-muted); line-height: 1.4; margin-top: 0.2rem; }
+.event-meta { font-size: 0.72rem; color: var(--text-muted); }
+
+/* ─────────────────────────────────────────────
+   POSTER LAYOUT
+   ───────────────────────────────────────────── */
+.poster {
+  background: white;
+  box-shadow: 0 2px 16px rgba(0,0,0,0.12);
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font);
+}
+
+.poster-a4  { width: 595px;  min-height: 842px; padding: 2.5rem; }
+.poster-a3  { width: 842px;  min-height: 1190px; padding: 3rem; }
+.poster-a2  { width: 1191px; min-height: 1684px; padding: 4rem; }
+.poster-a1  { width: 1684px; min-height: 2384px; padding: 5rem; }
+.poster-a0  { width: 2384px; min-height: 3370px; padding: 6rem; }
+
+.poster-header {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  border-bottom: 3px solid var(--primary);
+  padding-bottom: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.poster-logo {
+  flex-shrink: 0;
+  border: 2px dashed var(--border);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+  font-size: 0.75rem;
+}
+.poster-a4  .poster-logo { width: 60px; height: 60px; }
+.poster-a3  .poster-logo { width: 80px; height: 80px; }
+.poster-a2  .poster-logo { width: 110px; height: 110px; }
+.poster-a1  .poster-logo { width: 160px; height: 160px; }
+.poster-a0  .poster-logo { width: 220px; height: 220px; }
+
+.poster-header-text { flex: 1; }
+.poster-title { color: var(--primary); font-weight: 700; line-height: 1.1; }
+.poster-period { color: var(--text-muted); }
+
+.poster-a4  .poster-title { font-size: 1.75rem; }
+.poster-a4  .poster-period { font-size: 1rem; }
+.poster-a3  .poster-title { font-size: 2.5rem; }
+.poster-a3  .poster-period { font-size: 1.25rem; }
+.poster-a2  .poster-title { font-size: 3.5rem; }
+.poster-a2  .poster-period { font-size: 1.75rem; }
+.poster-a1  .poster-title { font-size: 5rem; }
+.poster-a1  .poster-period { font-size: 2.5rem; }
+.poster-a0  .poster-title { font-size: 7rem; }
+.poster-a0  .poster-period { font-size: 3.5rem; }
+
+.poster-events { flex: 1; }
+
+.poster-event {
+  break-inside: avoid;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--border);
+}
+.poster-event:last-child { border-bottom: none; }
+
+.event-date-line { color: var(--primary); font-weight: 600; text-transform: capitalize; }
+.poster-event-title { font-weight: 600; line-height: 1.3; margin: 0.15rem 0; }
+.event-tags { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 0.25rem; }
+.event-tag {
+  font-size: 0.75em;
+  background: var(--primary-light);
+  color: var(--primary);
+  border-radius: 4px;
+  padding: 0.1em 0.4em;
+}
+
+.poster-a4  .event-date-line { font-size: 0.8rem; }
+.poster-a4  .poster-event-title { font-size: 0.95rem; }
+.poster-a4  .event-desc { font-size: 0.8rem; }
+.poster-a3  .event-date-line { font-size: 1rem; }
+.poster-a3  .poster-event-title { font-size: 1.2rem; }
+.poster-a3  .event-desc { font-size: 0.95rem; }
+.poster-a2  .event-date-line { font-size: 1.4rem; }
+.poster-a2  .poster-event-title { font-size: 1.6rem; }
+.poster-a2  .event-desc { font-size: 1.3rem; }
+.poster-a1  .event-date-line { font-size: 2rem; }
+.poster-a1  .poster-event-title { font-size: 2.25rem; }
+.poster-a1  .event-desc { font-size: 1.75rem; }
+.poster-a0  .event-date-line { font-size: 2.75rem; }
+.poster-a0  .poster-event-title { font-size: 3.25rem; }
+.poster-a0  .event-desc { font-size: 2.5rem; }
+
+.poster-footer {
+  border-top: 2px solid var(--primary);
+  padding-top: 0.75rem;
+  margin-top: 1.5rem;
+  color: var(--text-muted);
+  font-size: 0.85em;
+  text-align: center;
+}
+
+/* ─────────────────────────────────────────────
+   PRINT STYLES
+   ───────────────────────────────────────────── */
+@media print {
+  .no-print { display: none !important; }
+  body { background: white; }
+  .layout-preview { padding: 0; background: white; }
+
+  /* Leaflet: A4 landscape, 2 pages */
+  .leaflet { gap: 0; }
+  .leaflet-side {
+    width: 297mm;
+    height: 210mm;
+    grid-template-columns: repeat(3, 99mm);
+    box-shadow: none;
+    page-break-after: always;
+  }
+  #side-2 { page-break-after: auto; }
+  .leaflet-panel {
+    height: 210mm;
+    overflow: hidden;
+    padding: 8mm;
+    border-right: none;
+  }
+
+  /* Posters */
+  .poster { box-shadow: none; }
+  .poster-a4  { width: 210mm; min-height: 297mm; padding: 15mm; }
+  .poster-a3  { width: 297mm; min-height: 420mm; padding: 18mm; }
+  .poster-a2  { width: 420mm; min-height: 594mm; padding: 22mm; }
+  .poster-a1  { width: 594mm; min-height: 841mm; padding: 28mm; }
+  .poster-a0  { width: 841mm; min-height: 1189mm; padding: 35mm; }
+
+  [contenteditable]:hover,
+  [contenteditable]:focus {
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+}

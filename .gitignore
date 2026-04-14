@@ -1,0 +1,16 @@
+# Dependencies
+node_modules/
+
+# Next.js
+.next/
+out/
+
+# Environment variables – ALDRI commit disse
+.env
+.env.local
+.env.production
+
+# Misc
+.DS_Store
+*.pem
+npm-debug.log*
